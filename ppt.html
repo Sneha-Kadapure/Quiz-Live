@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIT-Connect-APP Project Presentation</title>
+    <style>
+        /* 
+         * DESIGN SYSTEM & THEME VARIABLES 
+         * Based on Section 10 of the provided README
+         */
+        :root {
+            --primary-green: #77A779;
+            --dark-green: #1a331a;
+            --forest: #4A7C59;
+            --sage: #5C8D5E;
+            --olive: #5C7A5E;
+            --cream-bg: #F1E9CE;
+            --warm-bg: #F7F2D7;
+            --white: #ffffff;
+            --text-main: #1a331a;
+            --text-muted: #4a5568;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 20px;
+            --font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--cream-bg);
+            color: var(--text-main);
+            overflow: hidden; /* Prevent body scroll, handle in deck */
+        }
+
+        /* 
+         * PRESENTATION DECK CONTAINER 
+         * Uses Scroll Snap for slide-by-slide navigation
+         */
+        .deck-container {
+            height: 100vh;
+            width: 100vw;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        /* SLIDE STRUCTURE */
+        .slide {
+            height: 100vh;
+            width: 100vw;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            background: linear-gradient(135deg, var(--cream-bg) 0%, #fff 100%);
+        }
+
+        /* Slide Number Indicator */
+        .slide::after {
+            content: attr(data-slide);
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(0,0,0,0.03);
+            pointer-events: none;
+        }
+
+        .slide-content {
+            max-width: 1000px;
+            width: 100%;
+            z-index: 1;
+        }
+
+        /* TYPOGRAPHY */
+        h1 {
+            font-size: 3.5rem;
+            color: var(--dark-green);
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--forest);
+            margin-bottom: 2rem;
+            border-bottom: 3px solid var(--primary-green);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--olive);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        /* UTILITIES */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .flex-center { display: flex; justify-content: center; align-items: center; }
+        .text-center { text-align: center; }
+        .mt-4 { margin-top: 2rem; }
+
+        /* CARDS */
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.2s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-left: 5px solid var(--primary-green);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--sage);
+        }
+
+        /* TABLES */
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: var(--forest);
+            color: var(--white);
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* FLOWCHART & DIAGRAMS VISUALS */
+        .flow-node {
+            background: var(--white);
+            border: 2px solid var(--forest);
+            color: var(--dark-green);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 10px;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .flow-arrow {
+            color: var(--primary-green);
+            font-size: 1.5rem;
+            vertical-align: middle;
+        }
+
+        .tree-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255,255,255,0.5);
+            padding: 2rem;
+            border-radius: var(--radius);
+        }
+
+        .tree-level {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            position: relative;
+        }
+
+        .tree-box {
+            background: var(--forest);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .tree-box.secondary {
+            background: var(--sage);
+        }
+
+        /* BADGES & TAGS */
+        .tag {
+            background: var(--primary-green);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            display: inline-block;
+        }
+
+        .tag-outline {
+            border: 1px solid var(--forest);
+            color: var(--forest);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+
+        /* NAVIGATION CONTROLS */
+        .nav-controls {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-dot:hover, .nav-dot.active {
+            background: var(--forest);
+            transform: scale(1.3);
+        }
+
+        .arrow-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--forest);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            font-size: 1.2rem;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .arrow-btn:hover {
+            background: var(--dark-green);
+        }
+
+        /* COLOR PALETTE PREVIEW */
+        .color-swatch {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            box-shadow: var(--shadow-sm);
+            border: 3px solid white;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .tree-level { flex-direction: column; align-items: center; }
+            .slide { padding: 1rem; }
+            .deck-container { scroll-snap-type: none; overflow-y: auto; height: auto; }
+            .slide { height: auto; min-height: 100vh; }
+            .nav-controls { display: none; }
+            .arrow-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Dots -->
+    <div class="nav-controls">
+        <div class="nav-dot active" onclick="scrollToSlide(0)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(1)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(2)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(3)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(4)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(5)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(6)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(7)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(8)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(9)"></div>
+    </div>
+
+    <!-- Next Button -->
+    <button class="arrow-btn" onclick="nextSlide()" aria-label="Next Slide">↓</button>
+
+    <div class="deck-container" id="deck">
+
+        <!-- SLIDE 1: Title -->
+        <section class="slide text-center" data-slide="1">
+            <div class="slide-content">
+                <span class="tag" style="font-size: 1rem; padding: 8px 16px; margin-bottom: 1rem;">v1.0.0</span>
+                <h1>GIT-Connect</h1>
+                <p style="font-size: 1.5rem; color: var(--olive);">Bridging Institutions & Parents</p>
+                <p class="mt-4">Cross-platform mobile application for Gogte Institute of Technology.</p>
+                
+                <div class="grid-3" style="margin-top: 3rem;">
+                    <div class="card" style="justify-content: center; align-items: center;">
+                        <div class="card-icon">📱</div>
+                        <h3>iOS & Android</h3>
+                        <p>React Native (Expo)</p>
+                    </div>
+                    <div class="card" style="justify-content: center; align-items: center;">
+                        <div class="card-icon">👨‍👩‍👧‍👦</div>
+                        <h3>Role Based</h3>
+                        <p>Parent & Guest Access</p>
+                    </div>
+                    <div class="card" style="justify-content: center; align-items: center;">
+                        <div class="card-icon">🌐</div>
+                        <h3>Multi-Language</h3>
+                        <p>Hi, Kn, Mr, En</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Project Overview -->
+        <section class="slide" data-slide="2">
+            <div class="slide-content">
+                <h2>Project Overview</h2>
+                <div class="grid-2">
+                    <div>
+                        <p>GIT-Connect serves as a centralized hub where parents can track their child's academic performance, attendance, exam schedules, and syllabus. Guests can explore the institution's offerings.</p>
+                        <div style="margin-top: 2rem;">
+                            <span class="tag">React Native</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">Expo SDK 54</span>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <tbody>
+                                <tr><td><strong>App Name</strong></td><td>GIT-Connect</td></tr>
+                                <tr><td><strong>Package</strong></td><td>git-parent</td></tr>
+                                <tr><td><strong>Backend</strong></td><td>Vercel Hosted</td></tr>
+                                <tr><td><strong>State Mgmt</strong></td><td>Context API</td></tr>
+                                <tr><td><strong>Navigation</strong></td><td>React Navigation v7</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: Tech Stack -->
+        <section class="slide" data-slide="3">
+            <div class="slide-content">
+                <h2>Technology Stack</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-icon">⚛️</div>
+                        <h3>Core</h3>
+                        <p>React Native 0.81.5, Expo 54, TypeScript 5.9</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🎨</div>
+                        <h3>Styling</h3>
+                        <p>NativeWind v4 (Tailwind), StyleSheet, Lucide Icons</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📡</div>
+                        <h3>Networking</h3>
+                        <p>Axios, Fetch API, React Native Reanimated</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🔔</div>
+                        <h3>Services</h3>
+                        <p>expo-notifications, expo-file-system, expo-sharing</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🗣️</div>
+                        <h3>I18n</h3>
+                        <p>i18next, react-i18next (4 Languages)</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🤖</div>
+                        <h3>AI Features</h3>
+                        <p>Markdown Display, HuggingFace Chatbot API</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: Architecture -->
+        <section class="slide" data-slide="4">
+            <div class="slide-content">
+                <h2>Project Architecture</h2>
+                <p>Clean separation of concerns with centralized state management.</p>
+                
+                <div class="tree-container">
+                    <div class="tree-level">
+                        <div class="tree-box">index.ts (Entry)</div>
+                    </div>
+                    <div style="color: var(--primary-green);">↓</div>
+                    <div class="tree-level">
+                        <div class="tree-box">App.tsx</div>
+                    </div>
+                    <div style="color: var(--primary-green);">↓</div>
+                    <div class="tree-level">
+                        <div class="tree-box">AuthProvider (Context)</div>
+                    </div>
+                    <div style="color: var(--primary-green);">↓</div>
+                    <div class="tree-level">
+                        <div class="tree-box">NavigationContainer</div>
+                    </div>
+                    <div style="color: var(--primary-green);">↓</div>
+                    <div class="tree-level">
+                        <div class="tree-box secondary">AuthStack (!isAuth)</div>
+                        <div class="tree-box secondary">MainStack (isAuth)</div>
+                    </div>
+                    <div class="tree-level">
+                        <div class="tree-box" style="background: #e2e8f0; color: #333; font-size: 0.8rem;">Language, Phone, OTP</div>
+                        <div class="tree-box" style="background: #e2e8f0; color: #333; font-size: 0.8rem;">Parent, Guest, Features</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Auth Flow -->
+        <section class="slide" data-slide="5">
+            <div class="slide-content text-center">
+                <h2>Authentication Flow</h2>
+                <p>Multi-step system with dual-mode support (Live Backend + Mock).</p>
+                
+                <div class="flex-center" style="flex-wrap: wrap; gap: 10px; margin: 3rem 0;">
+                    <div class="flow-node">Language Selection</div>
+                    <span class="flow-arrow">→</span>
+                    
+                    <div class="flow-node">Role Selection</div>
+                    <span class="flow-arrow">→</span>
+                    
+                    <div class="flow-node">Phone Number</div>
+                    <span class="flow-arrow">→</span>
+                    
+                    <div class="flow-node">OTP Verify</div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <div class="card" style="display: inline-block; width: auto; text-align: left;">
+                        <h3><span style="color: var(--sage);">✓</span> Key Details</h3>
+                        <ul style="list-style-position: inside; color: var(--text-muted);">
+                            <li>Mock Mode: Toggleable via <code>USE_MOCK</code> flag.</li>
+                            <li>Mock OTP: Hardcoded <code>123456</code>.</li>
+                            <li>Roles: <code>Parent</code> vs <code>Guest</code>.</li>
+                            <li>Token Storage: In-memory AuthContext.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Features (Part 1) -->
+        <section class="slide" data-slide="6">
+            <div class="slide-content">
+                <h2>Feature Screens</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-icon">🏠</div>
+                        <h3>Home Screens</h3>
+                        <p><strong>Parent:</strong> Profile Card, Overview Stats (Attendance/CGPA), Quick Access Grid.</p>
+                        <p><strong>Guest:</strong> Explore Header, Options List (Calendar, Syllabus, Placements).</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📊</div>
+                        <h3>Results & Attendance</h3>
+                        <p><strong>Results:</strong> CGPA Display, IA Test tables, Semester selector, SGPA Pills.</p>
+                        <p><strong>Attendance:</strong> Color-coded status bars (Green/Orange/Red), Subject breakdown.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Features (Part 2 - Advanced) -->
+        <section class="slide" data-slide="7">
+            <div class="slide-content">
+                <h2>Advanced Features</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-icon">📖</div>
+                        <h3>Syllabus & PDF</h3>
+                        <p>Markdown-rendered AI summaries. Full PDF download/cache/open pipeline for iOS & Android.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">💼</div>
+                        <h3>Placements</h3>
+                        <p>Department-wise stats, Year filters, Bar charts for packages, Top recruiters list.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🤖</div>
+                        <h3>AI Chatbot</h3>
+                        <p>Context-aware replies, typing animation, Markdown support, Quick pills, Speech API ready.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Backend & APIs -->
+        <section class="slide" data-slide="8">
+            <div class="slide-content">
+                <h2>Backend Integration</h2>
+                <p>Deployed on Vercel. All services wired to live endpoints.</p>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Endpoint</th>
+                                <th>Method</th>
+                                <th>Auth</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>/api/auth/send-otp</td>
+                                <td>POST</td>
+                                <td>None</td>
+                                <td>Initiate Login</td>
+                            </tr>
+                            <tr>
+                                <td>/api/attendance/{id}</td>
+                                <td>GET</td>
+                                <td>Bearer</td>
+                                <td>Fetch Attendance</td>
+                            </tr>
+                            <tr>
+                                <td>/api/results/{id}</td>
+                                <td>GET</td>
+                                <td>Bearer</td>
+                                <td>Academic Performance</td>
+                            </tr>
+                            <tr>
+                                <td>/api/guest/placements</td>
+                                <td>GET</td>
+                                <td>None</td>
+                                <td>Public Stats</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-4">
+                    <span class="tag-outline">External: quantumbit-chatbot-gitconnect.hf.space</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: Design System -->
+        <section class="slide" data-slide="9">
+            <div class="slide-content">
+                <h2>Design System</h2>
+                <p>Earthy/Natural Palette with Card-based UI.</p>
+                
+                <div class="grid-3 mt-4">
+                    <div class="card text-center">
+                        <div class="color-swatch" style="background: #77A779;"></div>
+                        <h4>Primary Green</h4>
+                        <p style="font-size: 0.9rem; margin-bottom:0;">#77A779</p>
+                    </div>
+                    <div class="card text-center">
+                        <div class="color-swatch" style="background: #1a331a;"></div>
+                        <h4>Dark Green</h4>
+                        <p style="font-size: 0.9rem; margin-bottom:0;">#1a331a</p>
+                    </div>
+                    <div class="card text-center">
+                        <div class="color-swatch" style="background: #F1E9CE;"></div>
+                        <h4>Cream BG</h4>
+                        <p style="font-size: 0.9rem; margin-bottom:0;">#F1E9CE</p>
+                    </div>
+                </div>
+
+                <div class="grid-2 mt-4">
+                    <div class="card" style="border-left-color: var(--sage);">
+                        <h3>Typography</h3>
+                        <p>Google Fonts 'Inter' for clean, readable text across Indian languages.</p>
+                    </div>
+                    <div class="card" style="border-left-color: var(--sage);">
+                        <h3>Components</h3>
+                        <p>Rounded corners (16-32px), Subtle elevation (2-6), NativeWind utility classes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: Conclusion -->
+        <section class="slide" data-slide="10">
+            <div class="slide-content text-center">
+                <h2>Project Summary</h2>
+                <div class="grid-2" style="text-align: left;">
+                    <div class="card" style="background-color: #f0fdf4;">
+                        <h3 style="color: var(--forest);">🚀 Strengths</h3>
+                        <ul style="padding-left: 20px; line-height: 1.8;">
+                            <li>Clean Architecture (Separated layers).</li>
+                            <li>Dual Auth Mode (Mock + Live).</li>
+                            <li>Multi-language support (i18n).</li>
+                            <li>Context-Aware AI Chatbot.</li>
+                            <li>Consistent Earthy Design System.</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="background-color: #fffbeb;">
+                        <h3 style="color: #b45309;">🔧 Future Scope</h3>
+                        <ul style="padding-left: 20px; line-height: 1.8;">
+                            <li>Persistent Auth (AsyncStorage).</li>
+                            <li>Offline Support (Data Caching).</li>
+                            <li>Complete i18n coverage.</li>
+                            <li>Refactor large screen files.</li>
+                            <li>Error Boundaries for resilience.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 3rem;">
+                    <h1 style="font-size: 2rem; color: var(--text-muted);">Thank You</h1>
+                    <p>Package: <code>git-parent</code> | Version: 1.0.0</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Presentation Logic
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.nav-dot');
+        const deck = document.getElementById('deck');
+
+        // Update active dot based on scroll position
+        deck.addEventListener('scroll', () => {
+            const currentScroll = deck.scrollTop;
+            const slideHeight = window.innerHeight;
+            const index = Math.round(currentScroll / slideHeight);
+
+            dots.forEach(dot => dot.classList.remove('active'));
+            if(dots[index]) dots[index].classList.add('active');
+        });
+
+        // Scroll to specific slide
+        function scrollToSlide(index) {
+            const slideHeight = window.innerHeight;
+            deck.scrollTo({
+                top: index * slideHeight,
+                behavior: 'smooth'
+            });
+        }
+
+        // Next Slide Button
+        function nextSlide() {
+            const currentScroll = deck.scrollTop;
+            const slideHeight = window.innerHeight;
+            const nextScroll = currentScroll + slideHeight;
+            
+            if (nextScroll < deck.scrollHeight) {
+                deck.scrollTo({
+                    top: nextScroll,
+                    behavior: 'smooth'
+                });
+            } else {
+                // Loop back to start
+                deck.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                const currentScroll = deck.scrollTop;
+                const slideHeight = window.innerHeight;
+                deck.scrollTo({
+                    top: Math.max(0, currentScroll - slideHeight),
+                    behavior: 'smooth'
+                });
+            }
+        });
+    </script>
+</body>
+</html>
